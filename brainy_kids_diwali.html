@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brainy Kids - Diwali Wishes</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #45258b, #24104e);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #d9f45b;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #d9f45b;
+    width: 60%;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 8px;
+    background: #d9f45b;
+    color: #32155f;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+}
+
+#poster {
+    background: linear-gradient(145deg, white, #f4efff, #e8f7a7);
+    color: #45258b;
+    border: 6px solid #d9f45b;
+    border-radius: 20px;
+    padding: 30px 20px;
+    margin-top: 25px;
+    box-shadow: 0 0 25px #d9f45b55;
+}
+
+.logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 900;
+    margin: 10px;
+}
+
+.greeting {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: bold;
+    color: #51268d;
+    text-shadow: 2px 2px #d9f45b;
+    margin: 20px 0;
+}
+
+.name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #32155f;
+    margin: 15px;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.diya {
+    font-size: 45px;
+    margin: 20px;
+}
+
+.footer {
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #45258b;
+}
+
+.instructions {
+    font-size: 14px;
+    color: #e8defc;
+    margin-top: 20px;
+}
+
+@media(max-width:480px) {
+    input {
+        width: 100%;
+    }
+
+    .greeting {
+        font-size: 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💜 Brainy Kids Diwali Wishes 💚</h1>
+
+<p>A festival of lights, happiness and learning!</p>
+
+<input
+    type="text"
+    id="personName"
+    placeholder="Enter recipient's name"
+    maxlength="40"
+>
+
+<br>
+
+<button onclick="createGreeting()">
+    Create Greeting
+</button>
+
+<button onclick="downloadGreeting()">
+    Download PNG
+</button>
+
+<div id="poster">
+
+    <!-- Brainy Kids Logo -->
+    <img
+        class="logo"
+        id="brainyLogo"
+        src="brainy-kids-logo.jpeg"
+        alt="Brainy Kids Logo"
+    >
+
+    <div class="brand">
+        BRAINY KIDS
+    </div>
+
+    <p><b>WISHES YOU & YOUR FAMILY</b></p>
+
+    <div class="greeting">
+        Happy<br>Diwali!
+    </div>
+
+    <div class="name" id="recipient">
+        You & Your Family
+    </div>
+
+    <p class="message" id="wish">
+        May your home shine with happiness,
+        your hearts glow with love,
+        and your days sparkle with learning,
+        laughter and success!
+    </p>
+
+    <div class="diya">
+        🪔 ✨ 🪔
+    </div>
+
+    <div class="footer">
+        LEARN • DREAM • SHINE
+    </div>
+
+</div>
+
+<p class="instructions">
+Enter a name → Create Greeting → Download PNG
+→ Keep it on WhatsApp Status! 📲
+</p>
+
+</div>
+
+<script>
+
+function createGreeting() {
+
+    let name = document.getElementById("personName").value.trim();
+
+    if (name === "") {
+        name = "You";
+    }
+
+    document.getElementById("recipient").innerText =
+        name + " & Family";
+
+    document.getElementById("wish").innerText =
+        "May your home shine with happiness, " +
+        "your hearts glow with love, and your days " +
+        "sparkle with learning, laughter and success! " +
+        "Happy Diwali to " + name + " and family!";
+}
+
+async function downloadGreeting() {
+
+    createGreeting();
+
+    const poster = document.getElementById("poster");
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 1000;
+    canvas.height = 1250;
+
+    const ctx = canvas.getContext("2d");
+
+    // Background
+    const gradient = ctx.createLinearGradient(
+        0, 0, 1000, 1250
+    );
+
+    gradient.addColorStop(0, "#ffffff");
+    gradient.addColorStop(0.5, "#f4efff");
+    gradient.addColorStop(1, "#e8f7a7");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 1000, 1250);
+
+    // Border
+    ctx.strokeStyle = "#d9f45b";
+    ctx.lineWidth = 15;
+    ctx.strokeRect(20, 20, 960, 1210);
+
+    // Text helper
+    function drawText(text, y, size, color, font="Arial") {
+        ctx.fillStyle = color;
+        ctx.font = `bold ${size}px ${font}`;
+        ctx.textAlign = "center";
+        ctx.fillText(text, 500, y);
+    }
+
+    // Logo
+    const logo = document.getElementById("brainyLogo");
+
+    await new Promise(resolve => {
+        if (logo.complete && logo.naturalWidth) {
+            resolve();
+        } else {
+            logo.onload = resolve;
+        }
+    });
+
+    ctx.drawImage(logo, 400, 70, 200, 200);
+
+    drawText("BRAINY KIDS", 320, 45, "#45258b");
+    drawText("WISHES YOU & YOUR FAMILY", 380, 25, "#45258b");
+
+    drawText("Happy", 510, 90, "#51268d", "Georgia");
+    drawText("Diwali!", 610, 100, "#51268d", "Georgia");
+
+    const name =
+        document.getElementById("personName").value.trim() || "You";
+
+    drawText(name + " & Family", 740, 45, "#32155f");
+
+    ctx.fillStyle = "#44236f";
+    ctx.font = "28px Georgia";
+    ctx.textAlign = "center";
+
+    const lines = [
+        "May your home shine with happiness,",
+        "your hearts glow with love,",
+        "and your days sparkle with learning,",
+        "laughter and success!",
+        "Happy Diwali to " + name + " and family!"
+    ];
+
+    lines.forEach((line, index) => {
+        ctx.fillText(line, 500, 830 + index * 45);
+    });
+
+    drawText("🪔 ✨ 🪔", 1100, 65, "#45258b");
+    drawText("LEARN • DREAM • SHINE", 1180, 30, "#45258b");
+
+    // Download PNG
+    canvas.toBlob(blob => {
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "Brainy-Kids-Diwali.png";
+
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+    }, "image/png");
+}
+
+</script>
+
+</body>
+</html>
